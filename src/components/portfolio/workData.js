@@ -15,7 +15,7 @@ export const works = [
         type: "website",
         year: "2026",
         description:
-            "Explore the Max Energy website and its digital presence.",
+            "A digital presence for solar energy solutions and a cleaner, more sustainable future.",
         image: "/images/max-energy/max1.png",
         images: [
             "/images/max-energy/max1.png",
@@ -32,7 +32,7 @@ export const works = [
         type: "app",
         year: "2026",
         description:
-            "Explore Lysto's website and mobile application.",
+            "A buy-and-sell marketplace connecting people with pre-owned finds and local deals.",
         image: "/images/lysto/lysto1.png",
         images: [
             "/images/lysto/lysto1.png",
@@ -49,7 +49,7 @@ export const works = [
         type: "website",
         year: "2026",
         description:
-            "Explore the Prime Courier Solution website.",
+            "A website connecting customers and franchise partners with courier and logistics services.",
         image: "/images/prime/prime1.png",
         images: [
             "/images/prime/prime1.png",
@@ -66,7 +66,7 @@ export const works = [
         type: "website",
         year: "2026",
         description:
-            "Explore the Zerocut website.",
+            "An introduction to ZeroCut food delivery, helping customers discover a simpler way to order.",
         image: "/images/zerocut/zero1.png",
         images: [
             "/images/zerocut/zero1.png",
@@ -83,7 +83,7 @@ export const works = [
         type: "app",
         year: "2026",
         description:
-            "Explore the Zerocut customer application.",
+            "Food delivery at your fingertips, bringing restaurant meals closer to your next order.",
         image: "/images/zerocuta/zerocut1.png",
         images: [
             "/images/zerocuta/zerocut1.png",
@@ -101,7 +101,7 @@ export const works = [
         type: "app",
         year: "2026",
         description:
-            "Explore the Zerocut delivery partner application.",
+            "A dedicated app for delivery partners to manage food deliveries on the move.",
         image: "/images/zerocutd/zerocut1.png",
         images: [
             "/images/zerocutd/zerocut1.png",
@@ -119,7 +119,7 @@ export const works = [
         type: "app",
         year: "2026",
         description:
-            "Explore the Zerocut restaurant partner application.",
+            "A restaurant partner app connecting kitchens with their food delivery operations.",
         image: "/images/zerocutr/zerocut1.png",
         images: [
             "/images/zerocutr/zerocut1.png",
@@ -137,7 +137,7 @@ export const works = [
         type: "app",
         year: "2026",
         description:
-            "Explore the M2M Bazaar mobile application.",
+            "A grocery shopping app for fresh produce, everyday essentials and the household shopping list.",
         image: "/images/m2m/m2m1.png",
         images: [
             "/images/m2m/m2m1.png",
@@ -155,7 +155,7 @@ export const works = [
         type: "app",
         year: "2026",
         description:
-            "Explore the Logify mobile application.",
+            "An attendance app helping teams and organizations keep track of who is in and when.",
         image: "/images/logify/logify1.png",
         images: [
             "/images/logify/logify1.png",
@@ -173,7 +173,7 @@ export const works = [
         type: "website",
         year: "2026",
         description:
-            "Explore the Insta Logistics website.",
+            "A logistics website connecting businesses with transport and delivery services.",
         image: "/images/instalog/instalog1.png",
         images: [
             "/images/instalog/instalog1.png",

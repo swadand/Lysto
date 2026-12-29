@@ -3,7 +3,7 @@
 .cookie-policy-page {
     min-height: 100vh;
     padding: 120px 6% 80px;
-    background: #080808;
+    background: transparent;
 }
 
 .cookie-policy-frame {
@@ -14,7 +14,7 @@
     margin: 0 auto;
     border: none;
     border-radius: 12px;
-    background: #ffffff;
+    background: #463650;
 }
 
 @media (max-width: 650px) {

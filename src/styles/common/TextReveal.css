@@ -1,0 +1,12 @@
+.text-reveal { display: inline; }
+.text-reveal-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: .14em;
+    margin-bottom: -.14em;
+}
+.text-reveal-word { display: inline-block; white-space: pre; }
+
+/* Leave room for glyph overhang inside each reveal mask. */
+.text-reveal-mask { padding-right:.12em; margin-right:-.12em; }

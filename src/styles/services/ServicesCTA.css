@@ -1,178 +1,62 @@
-.services-cta {
-    position: relative;
-    width: 100%;
-    min-height: 560px;
-    padding: 100px 7% 90px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    box-sizing: border-box;
-    background: #050505;
-    color: #ffffff;
-    isolation: isolate;
+.services-outro {
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    padding:120px 5.6% 130px;
+    min-height:760px;
+    background:linear-gradient(180deg,#fff 0%,#fff 24%,#f6f0fc 56%,#dcc4ee 100%);
+    color:#141116;
+    text-align:center;
+    font-family:Arial,Helvetica,sans-serif;
+}
+.services-outro-content { position:relative; z-index:1; }
+.services-outro-globe { display:block; margin:0 auto 25px; color:#bb91e0; width:88px; height:70px; }
+.services-outro-eyebrow { color:#3d3544; font-size:11px; line-height:1.5; text-transform:uppercase; letter-spacing:.12em; }
+.services-outro h2 { margin:65px 0 0; font-size:clamp(30px,3.5vw,66px); font-weight:500; line-height:1.14; letter-spacing:-.055em; }
+.services-outro h2 em { font-family:Georgia,"Times New Roman",serif; font-weight:400; letter-spacing:-.05em; }
+.services-outro-description { max-width:680px; margin:55px auto 0; color:#62576b; font-size:18px; line-height:1.8; letter-spacing:-.02em; }
+.services-outro-button { display:inline-flex; align-items:center; gap:26px; margin-top:34px; padding:19px 27px; border-radius:999px; background:#17131d; color:#fff; font-size:14px; }
+.services-outro-button svg { color:#c9a3ed; transition:transform 240ms ease; }
+.services-outro-button:hover svg { transform:rotate(-45deg); }
+.services-outro-orbit {
+    position:absolute;
+    z-index:0;
+    top:76%;
+    left:50%;
+    width:83vw;
+    height:43vw;
+    border:1px solid rgba(99,75,117,.25);
+    border-radius:50%;
+    pointer-events:none;
+    transform:translate(-50%,-50%) rotate(-28deg);
+    animation:services-outro-orbit-turn 65s linear infinite;
+}
+@keyframes services-outro-orbit-turn {
+    from { transform:translate(-50%,-50%) rotate(-28deg); }
+    to { transform:translate(-50%,-50%) rotate(332deg); }
+}
+@media(max-width:760px) {
+    .services-outro { min-height:650px; padding-block:85px; }
+    .services-outro h2 { margin-top:45px; font-size:clamp(29px,5vw,42px); }
+    .services-outro-description { margin-top:35px; font-size:16px; max-width:530px; }
+    .services-outro-orbit { width:125vw; height:75vw; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .services-outro-orbit { animation:none; }
+    .services-outro-button svg { transition:none; }
 }
 
-.services-cta-glow {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 520px;
-    height: 520px;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    background: rgba(52, 120, 246, 0.07);
-    filter: blur(100px);
-    pointer-events: none;
-    z-index: -1;
-}
 
-.services-cta-accent {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 70px;
-    height: 1px;
-    transform: translateX(-50%);
-    background: #3478f6;
-    opacity: 0.75;
-}
+@keyframes services-globe-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) { .services-outro-globe { animation:none; } }
 
-.services-cta-content {
-    position: relative;
-    z-index: 2;
-    width: min(900px, 100%);
-    text-align: center;
-}
 
-.services-cta-label {
-    display: block;
-    margin-bottom: 28px;
-    color: #3478f6;
-    font-family: "Outfit", Arial, sans-serif;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-}
-
-.services-cta-content h2 {
-    margin: 0;
-    color: #ffffff;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: clamp(58px, 6.5vw, 94px);
-    font-weight: 800;
-    line-height: 0.92;
-    letter-spacing: -0.075em;
-}
-
-.services-cta-content h2 span {
-    color: #3478f6;
-}
-
-.services-cta-content p {
-    max-width: 520px;
-    margin: 34px auto 0;
-    color: #8191a3;
-    font-family: "Outfit", Arial, sans-serif;
-    font-size: 17px;
-    line-height: 1.6;
-}
-
-.services-cta-button {
-    --text-x: 0px;
-    --text-y: 0px;
-
-    position: relative;
-    margin-top: 38px;
-    height: 56px;
-    padding: 0 9px 0 24px;
-    display: inline-flex;
-    align-items: center;
-    gap: 25px;
-    border: 1px solid rgba(52, 120, 246, 0.45);
-    border-radius: 999px;
-    background: rgba(52, 120, 246, 0.07);
-    color: #ffffff;
-    font-family: "Outfit", Arial, sans-serif;
-    font-size: 15px;
-    font-weight: 500;
-    box-sizing: border-box;
-    transition:
-        transform 0.3s ease,
-        border-color 0.3s ease,
-        background 0.3s ease;
-}
-
-.services-cta-text {
-    display: inline-block;
-    transform: translate(
-        var(--text-x),
-        var(--text-y)
-    );
-    transition: transform 0.15s ease-out;
-}
-
-.services-cta-arrow {
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: #3478f6;
-    transition:
-        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.services-cta-arrow svg {
-    width: 24px;
-    height: 16px;
-    overflow: visible;
-}
-
-.services-cta-arrow path {
-    fill: none;
-    stroke: #050505;
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.services-cta-button:hover {
-    transform: translateY(-3px);
-    border-color: rgba(52, 120, 246, 0.9);
-    background: rgba(52, 120, 246, 0.12);
-}
-
-.services-cta-button:hover .services-cta-arrow {
-    transform: rotate(-45deg);
-}
-
-@media (max-width: 600px) {
-    .services-cta {
-        min-height: 500px;
-        padding: 85px 7% 75px;
-    }
-
-    .services-cta-content h2 {
-        font-size: clamp(50px, 14vw, 76px);
-    }
-
-    .services-cta-content p {
-        margin-top: 28px;
-        font-size: 15px;
-    }
-
-    .services-cta-button {
-        margin-top: 32px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .services-cta-button,
-    .services-cta-arrow,
-    .services-cta-text {
-        transition: none;
-    }
+.services-outro-globe {
+    width:116px;
+    height:80px;
+    border:0;
+    border-radius:0;
+    animation:none;
+    transform:none;
+    overflow:visible;
 }

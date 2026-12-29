@@ -1,29 +1,16 @@
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "@fontsource/anton";
 import CookieBanner from "../components/common/CookieBanner";
 
-const geistSans = Geist({
-    variable: "--font-geist-sans",
-    subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-    variable: "--font-geist-mono",
-    subsets: ["latin"],
-});
-
 export const metadata = {
-    title: "OnTheMark",
-    description: "OnTheMark — Strategy, design and technology.",
+    title: { default: "Lysto | Strategy, Design & Technology", template: "%s | Lysto" },
+    description: "Lysto helps businesses plan, design, build and launch websites, applications and digital products.",
+    icons: { apple: "/images/lysto_logo4.jpeg" },
 };
 
 export default function RootLayout({ children }) {
     return (
-        <html
-            lang="en"
-            className={`${geistSans.variable} ${geistMono.variable}`}
-        >
+        <html lang="en">
             <body>
                 {children}
                 <CookieBanner />

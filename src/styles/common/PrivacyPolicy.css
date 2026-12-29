@@ -3,7 +3,7 @@
 .privacy-policy-page {
     min-height: 100vh;
     padding: 150px 7% 100px;
-    background: #080808;
+    background: transparent;
     color: #ffffff;
 }
 
@@ -15,9 +15,9 @@
 
 .privacy-policy-content {
     padding: 45px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(201, 163, 237, 0.1);
     border-radius: 18px;
-    background: #ffffff;
+    background: #463650;
     color: #595959;
     overflow-wrap: anywhere;
 }
@@ -39,7 +39,7 @@
 }
 
 .privacy-policy-loading {
-    color: #8fa4bd;
+    color: #d3cbd8;
     text-align: center;
 }
 
@@ -52,3 +52,5 @@
         padding: 24px 18px;
     }
 }
+.privacy-policy-page [data-custom-class] { color:#d3cbd8 !important; }
+.privacy-policy-page [data-custom-class] a { color:#c9a3ed !important; }

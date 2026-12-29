@@ -1,43 +1,18 @@
-.services-page {
-    position: relative;
-    width: 100%;
-    min-height: 100vh;
-    overflow: hidden;
-    background: #080808;
-    color: #ffffff;
-}
+.services-page { position:relative; width:100%; color:#fff; font-family:Arial,Helvetica,sans-serif; }
+.services-page-list { width:88.8%; margin:0 auto; padding:20px 0 50px; }
 
-.services-page-list {
-    position: relative;
-    width: min(1375px, 88%);
-    margin: 0 auto;
-    padding: 0 0 120px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
-}
-
-@media (max-width: 850px) {
-    .services-page-list {
-        width: 90%;
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 600px) {
-    .services-page-list {
-        gap: 20px;
-        padding-bottom: 80px;
-    }
-}
-
-.services-page {
-    position: relative;
-    overflow: hidden;
-    background: #080808;
-}
-
-.services-content-sections {
-    position: relative;
-    z-index: 2;
-}
+/* Reuse the homepage's complete, timed background transition. */
+.services-theme-page .services-outro { background:transparent; color:var(--home-ink); }
+.services-theme-page .services-outro :is(.services-outro-description,.services-outro-eyebrow) { color:var(--home-muted); }
+.services-theme-page[data-theme="light"] .services-page { color:var(--home-ink); }
+.services-theme-page[data-theme="light"] .service-detail-description,
+.services-theme-page[data-theme="light"] .service-detail-capabilities li { color:var(--home-muted); }
+.services-theme-page[data-theme="light"] .service-detail { border-color:#201b2630; }
+.services-theme-page[data-theme="light"] .service-detail-number,
+.services-theme-page[data-theme="light"] .service-detail-capabilities li::marker { color:var(--home-accent); }
+.services-theme-page .footer { color:var(--home-muted); }
+.services-theme-page .footer :is(.footer__tagline,.footer__links a,.footer__contact-item,.footer__contact-stack a,.footer__contact-stack span,.footer__bottom) { color:var(--home-muted); }
+.services-theme-page .footer .footer__heading { color:var(--home-ink); }
+.services-theme-page .footer .footer__cta { color:var(--home-accent); }
+.services-theme-page[data-theme="light"] .footer { border-top-color:#201b2630; }
+.services-theme-page[data-theme="light"] .footer__bottom { border-top-color:#201b2630; }

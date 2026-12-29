@@ -2,15 +2,20 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "motion/react";
+import { portfolioCovers } from "./portfolioCovers";
+import { motion, useReducedMotion } from "motion/react";
+import TextReveal from "../common/TextReveal";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
-import Link from "next/link";
 import "../../styles/portfolio/PortfolioCard.css";
 
-export default function PortfolioCard({ work }) {
-    const images = work.images?.length ? work.images : [work.image];
+export default function PortfolioCard({ work, index = 0 }) {
+    const reducedMotion = useReducedMotion();
+    const tall = index % 4 === 0 || index % 4 === 3;
+    const cover = portfolioCovers[work.id];
+    const screenshots = work.images?.length ? work.images : [work.image];
+    const images = cover ? [cover.image, ...screenshots] : screenshots;
     const [activeImage, setActiveImage] = useState(0);
-    const isPortrait = work.type === "app";
+    const isPortrait = work.type === "app" && (!cover || activeImage > 0);
 
     const showPrevious = (event) => {
         event.preventDefault();
@@ -32,12 +37,13 @@ export default function PortfolioCard({ work }) {
 
     return (
         <motion.div
-            className="portfolio-card-wrapper"
-            initial={{ opacity: 0, y: 25 }}
+            className={`portfolio-card-wrapper${tall ? " portfolio-card-wrapper--tall" : ""}`}
+            style={{ order: index }}
+            initial={reducedMotion ? false : { opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{
-                duration: 0.5,
+                duration: reducedMotion ? 0 : 0.7,
                 ease: [0.22, 1, 0.36, 1],
             }}
         >
@@ -47,7 +53,7 @@ export default function PortfolioCard({ work }) {
                         isPortrait ? "portfolio-card-image-app" : ""
                     }`}
                 >
-                    <Link
+                    <a
                         href={work.caseStudy || "#"}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -62,13 +68,13 @@ export default function PortfolioCard({ work }) {
                         <img
                             key={images[activeImage]}
                             src={images[activeImage]}
-                            alt={`${work.title} preview ${activeImage + 1}`}
+                            alt={cover && activeImage === 0 ? `${work.title}: ${cover.alt}` : `${work.title} preview ${activeImage + (cover ? 0 : 1)}`}
                         />
 
                         <span className="portfolio-image-visit">
                             <ExternalLink size={18} />
                         </span>
-                    </Link>
+                    </a>
 
                     {images.length > 1 && (
                         <>
@@ -127,14 +133,10 @@ export default function PortfolioCard({ work }) {
                         <span>{work.category}</span>
                     </div>
 
-                    <h2>{work.title}</h2>
-                    <p>{work.description}</p>
+                    <h2><TextReveal text={work.title} delay={0.1} /></h2>
+                    <p><TextReveal text={work.description} delay={0.15} stagger={0.02} /></p>
 
-                    <div className="portfolio-card-technologies">
-                        {work.technologies.map((technology) => (
-                            <span key={technology}>{technology}</span>
-                        ))}
-                    </div>
+
                 </div>
             </article>
         </motion.div>

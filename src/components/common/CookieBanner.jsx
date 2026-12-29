@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const CONSENT_KEY = "otm-cookie-consent";
+const CONSENT_KEY = "lysto-cookie-consent";
 
 const buttonBase = {
     padding: "12px 16px",
@@ -19,11 +19,14 @@ export default function CookieBanner() {
     const [policyOpen, setPolicyOpen] = useState(false);
 
     useEffect(() => {
-        try {
-            setVisible(localStorage.getItem(CONSENT_KEY) === null);
-        } catch {
-            setVisible(true);
-        }
+        const timer = window.setTimeout(() => {
+            try {
+                setVisible(localStorage.getItem(CONSENT_KEY) === null);
+            } catch {
+                setVisible(true);
+            }
+        }, 0);
+        return () => window.clearTimeout(timer);
     }, []);
 
     useEffect(() => {
@@ -62,11 +65,11 @@ export default function CookieBanner() {
                         zIndex: 2147483647,
                         boxSizing: "border-box",
                         padding: "16px 18px",
-                        border: "1px solid #34445e",
+                        border: "1px solid #715e7e",
                         borderRadius: "14px",
-                        background: "#101827",
+                        background: "#463650",
                         color: "#ffffff",
-                        boxShadow: "0 20px 60px rgba(0,0,0,0.55)",
+                        boxShadow: "0 20px 60px rgba(16,45,89,0.12)",
                     }}
                 >
                     <div className="cookie-banner-content">
@@ -95,7 +98,7 @@ export default function CookieBanner() {
                                 onClick={() => handleConsent("rejected")}
                                 style={{
                                     ...buttonBase,
-                                    border: "1px solid #465266",
+                                    border: "1px solid #715e7e",
                                     background: "transparent",
                                     color: "#ffffff",
                                 }}
@@ -108,9 +111,9 @@ export default function CookieBanner() {
                                 onClick={() => handleConsent("accepted")}
                                 style={{
                                     ...buttonBase,
-                                    border: "1px solid #3478f6",
-                                    background: "#3478f6",
-                                    color: "#ffffff",
+                                    border: "1px solid #c9a3ed",
+                                    background: "#c9a3ed",
+                                    color: "#211627",
                                 }}
                             >
                                 Accept All
@@ -149,9 +152,9 @@ export default function CookieBanner() {
                             maxWidth: "900px",
                             height: "85vh",
                             overflow: "hidden",
-                            border: "1px solid #34445e",
+                            border: "1px solid #715e7e",
                             borderRadius: "12px",
-                            background: "#101827",
+                            background: "#463650",
                         }}
                     >
                         <header
@@ -177,7 +180,7 @@ export default function CookieBanner() {
                                 style={{
                                     ...buttonBase,
                                     padding: "5px 12px",
-                                    border: "1px solid #465266",
+                                    border: "1px solid #715e7e",
                                     background: "transparent",
                                     color: "#ffffff",
                                     fontSize: "24px",
@@ -189,13 +192,13 @@ export default function CookieBanner() {
 
                         <iframe
                             src="/cookie-policy.html"
-                            title="OnTheMark Cookie Policy"
+                            title="Lysto Cookie Policy"
                             style={{
                                 width: "100%",
                                 flex: 1,
                                 minHeight: 0,
                                 border: 0,
-                                background: "#ffffff",
+                                background: "#463650",
                             }}
                         />
 
@@ -213,7 +216,7 @@ export default function CookieBanner() {
                                 onClick={() => handleConsent("rejected")}
                                 style={{
                                     ...buttonBase,
-                                    border: "1px solid #465266",
+                                    border: "1px solid #715e7e",
                                     background: "transparent",
                                     color: "#ffffff",
                                 }}
@@ -227,8 +230,8 @@ export default function CookieBanner() {
                                 style={{
                                     ...buttonBase,
                                     border: 0,
-                                    background: "#3478f6",
-                                    color: "#ffffff",
+                                    background: "#c9a3ed",
+                                    color: "#211627",
                                 }}
                             >
                                 Accept All
@@ -264,7 +267,7 @@ export default function CookieBanner() {
                     flex-wrap: wrap;
                     column-gap: 5px;
                     row-gap: 2px;
-                    color: #b5c0d0;
+                    color: #d3cbd8;
                     font-size: 13px;
                     line-height: 1.4;
                 }
@@ -274,7 +277,7 @@ export default function CookieBanner() {
                     padding: 0;
                     border: 0;
                     background: transparent;
-                    color: #77a5ff;
+                    color: #c9a3ed;
                     font-size: 13px;
                     font-weight: 700;
                     cursor: pointer;

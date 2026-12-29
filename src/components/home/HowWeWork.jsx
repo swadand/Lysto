@@ -1,158 +1,69 @@
-"use client";
-
-import { useRef } from "react";
-import { motion, useInView } from "motion/react";
-import {
-    Search,
-    Palette,
-    Code2,
-    Rocket,
-    ArrowRight,
-} from "lucide-react";
-import NetworkBackground from "../common/NetworkBackground";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import TextReveal from "../common/TextReveal";
 import "../../styles/home/HowWeWork.css";
 
 const stages = [
     {
         number: "01",
-        label: "UNDERSTAND",
         title: "Discover",
-        description:
-            "We understand your idea, goals and technical needs before anything gets built.",
-        icon: Search,
+        description: "We start with a conversation about your business, your customers and what needs to change. Together, we agree on the problem, the priorities and a practical plan.",
+        deliverables: "Goals, scope & project direction",
     },
     {
         number: "02",
-        label: "DEFINE",
         title: "Design",
-        description:
-            "We turn your vision into clear interfaces, experiences and product direction.",
-        icon: Palette,
+        description: "We map the experience and explore how it should look and feel. You see the ideas early, give feedback and help shape the direction before development begins.",
+        deliverables: "User journeys, layouts & prototypes",
     },
     {
         number: "03",
-        label: "CREATE",
         title: "Build",
-        description:
-            "We develop websites, applications, MVPs and custom digital solutions.",
-        icon: Code2,
+        description: "We turn the agreed designs into a working website or application. We share progress as we go and test the details across screens, devices and real user flows.",
+        deliverables: "Development, integrations & testing",
     },
     {
         number: "04",
-        label: "DELIVER",
         title: "Launch",
-        description:
-            "We bring everything together, deploy it and get your product ready for users.",
-        icon: Rocket,
+        description: "We handle the final checks, bring your product online and walk you through how it works. After launch, we can help with maintenance and the next round of improvements.",
+        deliverables: "Deployment, handover & ongoing support",
     },
 ];
 
 export default function HowWeWork() {
-    const processRef = useRef(null);
-
-    const isInView = useInView(processRef, {
-        once: true,
-        amount: 0.2,
-    });
-
     return (
-        <section className="process" id="about" ref={processRef}>
-            <NetworkBackground />
-
-            <div className="process-header">
-                <div className="process-eyebrow">
-                    <span className="process-eyebrow-line" />
-                    <span>HOW WE WORK</span>
-                </div>
-
-                <div className="process-heading-row">
-                    <h2>
-                        From idea to{" "}
-                        <span>something real.</span>
-                    </h2>
-
-                    <p>
-                        A straightforward process designed to turn ideas into
-                        useful digital products.
-                    </p>
-                </div>
+        <section className="work-method" id="about" aria-labelledby="work-method-title">
+            <div className="work-method-intro">
+                <h2 id="work-method-title"><TextReveal text="How we work" /></h2>
+                <p className="work-method-subtitle">
+                    <TextReveal text="Good work starts here." delay={0.15} />
+                </p>
+                <p className="work-method-summary">
+                    We work with you from the first conversation to launch,
+                    keeping decisions clear and you involved at every step.
+                </p>
+                <Link href="/contact" className="work-method-contact">
+                    <span>Let&apos;s talk about your project</span>
+                    <span className="work-method-contact-arrow" aria-hidden="true">
+                        <ArrowRight size={24} strokeWidth={1.8} />
+                    </span>
+                </Link>
             </div>
 
-            <div className="process-grid">
-                {stages.map((stage, index) => {
-                    const Icon = stage.icon;
-
-                    return (
-                        <motion.div
-                            className="process-item"
-                            key={stage.number}
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={
-                                isInView
-                                    ? { opacity: 1, y: 0 }
-                                    : { opacity: 0, y: 30 }
-                            }
-                            transition={{
-                                duration: 0.65,
-                                delay: index * 0.12,
-                                ease: [0.22, 1, 0.36, 1],
-                            }}
-                        >
-                            <article className="process-card">
-                                <div className="process-card-top">
-                                    <span className="process-number">
-                                        {stage.number}
-                                    </span>
-
-                                    <span className="process-label">
-                                        {stage.label}
-                                    </span>
-                                </div>
-
-                                <div className="process-icon-wrap">
-                                    <div className="process-icon">
-                                        <Icon
-                                            size={42}
-                                            strokeWidth={1.4}
-                                            aria-hidden="true"
-                                        />
-                                    </div>
-                                </div>
-
-                                <div className="process-content">
-                                    <h3>{stage.title}</h3>
-                                    <p>{stage.description}</p>
-                                </div>
-
-                                <div className="process-card-bottom">
-                                    <span>{stage.number} / 04</span>
-
-                                    <div className="process-progress">
-                                        <span
-                                            style={{
-                                                width: `${
-                                                    ((index + 1) /
-                                                        stages.length) *
-                                                    100
-                                                }%`,
-                                            }}
-                                        />
-                                    </div>
-                                </div>
-                            </article>
-
-                            {index < stages.length - 1 && (
-                                <div className="process-arrow">
-                                    <ArrowRight
-                                        size={22}
-                                        strokeWidth={1.2}
-                                        aria-hidden="true"
-                                    />
-                                </div>
-                            )}
-                        </motion.div>
-                    );
-                })}
+            <div className="work-method-steps">
+                {stages.map((stage, index) => (
+                    <details key={stage.number} className="work-method-step" name="lysto-working-process" open={index === 0}>
+                        <summary>
+                            <span className="work-method-number">{stage.number}</span>
+                            <h3>{stage.title}</h3>
+                            <span className="work-method-toggle" aria-hidden="true" />
+                        </summary>
+                        <div className="work-method-detail">
+                            <p>{stage.description}</p>
+                            <span className="work-method-deliverables">{stage.deliverables}</span>
+                        </div>
+                    </details>
+                ))}
             </div>
         </section>
     );

@@ -1,94 +1,28 @@
-"use client";
-
-import { motion } from "motion/react";
+import SpinningGlobe from "./SpinningGlobe";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import TextReveal from "../common/TextReveal";
 import "../../styles/services/ServicesCTA.css";
 
 export default function ServicesCTA() {
     return (
-        <section className="services-cta">
-            <div className="services-cta-glow" />
-
-            <div className="services-cta-accent" />
-
-            <motion.div
-                className="services-cta-content"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{
-                    once: true,
-                    amount: 0.25,
-                }}
-                transition={{
-                    duration: 0.75,
-                    ease: [0.22, 1, 0.36, 1],
-                }}
-            >
-                <h2>
-                    Have something
-                    <br />
-                    <span>in mind?</span>
+        <section className="services-outro" aria-labelledby="services-outro-title">
+            <div className="services-outro-orbit" aria-hidden="true" />
+            <div className="services-outro-content">
+                <SpinningGlobe />
+                <p className="services-outro-eyebrow">From direction to delivery</p>
+                <h2 id="services-outro-title">
+                    <TextReveal text="Your ambition sets the direction." /><br />
+                    <TextReveal text="We build" delay={0.15} />{" "}
+                    <em><TextReveal text="what comes next." delay={0.3} /></em>
                 </h2>
-
-                <p>
-                    Tell us what you're building. We'll help you
-                    figure out the rest.
+                <p className="services-outro-description">
+                    <TextReveal text="From websites and applications to marketing and ongoing support, we bring the right skills together around your business." delay={0.25} stagger={0.02} />
                 </p>
-
-                <a
-                    href="/contact"
-                    className="services-cta-button"
-                    onMouseMove={(event) => {
-                        const rect =
-                            event.currentTarget.getBoundingClientRect();
-
-                        const x =
-                            event.clientX - rect.left;
-                        const y =
-                            event.clientY - rect.top;
-
-                        const offsetX =
-                            (x / rect.width - 0.5) * 8;
-
-                        const offsetY =
-                            (y / rect.height - 0.5) * 5;
-
-                        event.currentTarget.style.setProperty(
-                            "--text-x",
-                            `${offsetX}px`
-                        );
-
-                        event.currentTarget.style.setProperty(
-                            "--text-y",
-                            `${offsetY}px`
-                        );
-                    }}
-                    onMouseLeave={(event) => {
-                        event.currentTarget.style.setProperty(
-                            "--text-x",
-                            "0px"
-                        );
-
-                        event.currentTarget.style.setProperty(
-                            "--text-y",
-                            "0px"
-                        );
-                    }}
-                >
-                    <span className="services-cta-text">
-                        Start a project
-                    </span>
-
-                    <span className="services-cta-arrow">
-                        <svg
-                            viewBox="0 0 32 20"
-                            aria-hidden="true"
-                        >
-                            <path d="M2 10H27" />
-                            <path d="M20 3L27 10L20 17" />
-                        </svg>
-                    </span>
-                </a>
-            </motion.div>
+                <Link href="/contact" className="services-outro-button">
+                    Let&apos;s build together <ArrowRight size={23} strokeWidth={1.5} aria-hidden="true" />
+                </Link>
+            </div>
         </section>
     );
 }

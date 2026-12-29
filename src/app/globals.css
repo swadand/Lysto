@@ -1,8 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Syne:wght@600;700&display=swap");
 
 :root {
-    --background: #ffffff;
-    --foreground: #171717;
+    --background: #000000;
+    --foreground: #ffffff;
 
     --font-body: "Outfit";
     --font-heading: "Syne";
@@ -25,7 +25,11 @@ body {
     flex-direction: column;
 
     color: var(--foreground);
-    background: var(--background);
+    background-color: #000;
+    background-image: linear-gradient(180deg, #000 0%, #000 34%, #17131d 62%, #554461 100%);
+    background-attachment: fixed;
+    background-size: 100% 100vh;
+    background-repeat: no-repeat;
 
     font-family: var(--font-body), Arial, Helvetica, sans-serif;
 
@@ -43,3 +47,82 @@ a {
     color: inherit;
     text-decoration: none;
 }
+:root { --brand-blue: #c9a3ed; --brand-ink: #ffffff; --brand-muted: #d3cbd8; --brand-surface: #463650; }
+::selection { background:#c9a3ed; color:#211627; }
+:focus-visible { outline:3px solid #c9a3ed; outline-offset:4px; }
+section[id] { scroll-margin-top:110px; }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+/* One viewport-wide background shared by every page and section. */
+.hero,
+.process,
+.services-section,
+.process-section,
+.final-cta,
+.services-page,
+.services-cta,
+.portfolio-content,
+.contact-content,
+.privacy-policy-page,
+.cookie-policy-page,
+.footer {
+    background: transparent !important;
+}
+
+
+.home-light { background:transparent; color:var(--home-ink); }
+.home-light :is(h2,h3) { color:var(--home-ink); }
+.home-light :is(p,.process-eyebrow,.process-label,.process-tags span,.process-visual-label,.footer__links a,.footer__contact-item,.footer__contact-stack a,.footer__contact-stack span,.footer__bottom) { color:var(--home-muted, #69616f); }
+.home-light :is(.process-heading-row h2 span,.final-cta h2 span,.footer__cta,.footer__contact-item > svg) { color:var(--home-accent, #7951a1); }
+.home-light .process-visual { background:#f4f1f7; }
+.home-light .process-stage { border-color:#ddd7e2; }
+.home-light .final-cta-button-secondary { color:#201b26; border-color:#c9b8d8; }
+@media(max-width:640px) {  }
+
+/* The viewport changes theme as What We Do enters, without a separator strip. */
+.home-page {
+    position:relative;
+    isolation:isolate;
+
+    --home-ink:#fff;
+    --home-muted:#eeeaf2;
+    --home-accent:#dfbfff;
+}
+.home-page::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background:linear-gradient(180deg,var(--page-top) 0%,var(--page-top) 34%,var(--page-middle) 62%,var(--page-bottom) 100%);
+    opacity:1;
+}
+.home-page .navbar-brand { color:var(--home-ink); }
+
+/* Foregrounds switch contrast instead of fading through matching greys. */
+.home-page[data-theme="light"] {
+    --home-ink:#111;
+    --home-muted:#222;
+    --home-accent:#572779;
+}
+.home-page[data-theme="light"] .work-method { color:var(--home-ink); }
+.home-page[data-theme="light"] .work-method :is(.work-method-summary,.work-method-eyebrow,.work-method-number,.work-method-detail > p) { color:var(--home-muted); }
+.home-page[data-theme="light"] .work-method :is(.work-method-accent,.work-method-deliverables) { color:var(--home-accent); }
+.home-page[data-theme="light"] .work-method-steps,
+.home-page[data-theme="light"] .work-method-step { border-color:#30203855; }
+.home-page[data-theme="light"] .work-method-toggle { border-color:#222; }
+.home-page[data-theme="light"] .work-method-step[open] h3 { color:var(--home-accent); }
+.home-light .services-row-number { color:var(--home-muted); }
+.home-light .services-row, .home-light .services-list { border-color:currentColor; }
+
+@property --page-top { syntax:"<color>"; inherits:true; initial-value:#000; }
+@property --page-middle { syntax:"<color>"; inherits:true; initial-value:#17131d; }
+@property --page-bottom { syntax:"<color>"; inherits:true; initial-value:#554461; }
+.home-page {
+    --page-top:#000;
+    --page-middle:#17131d;
+    --page-bottom:#554461;
+    transition:--page-top 1000ms cubic-bezier(.4,0,.2,1),--page-middle 1000ms cubic-bezier(.4,0,.2,1),--page-bottom 1000ms cubic-bezier(.4,0,.2,1);
+}
+.home-page[data-theme="light"] { --page-top:#fff; --page-middle:#fff; --page-bottom:#fff; }
+@media(prefers-reduced-motion:reduce) { .home-page { transition:none; } }

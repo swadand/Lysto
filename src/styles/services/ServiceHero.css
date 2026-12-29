@@ -1,65 +1,19 @@
 .services-hero {
-    position: relative;
-    width: 100%;
-    min-height: 650px;
-    padding: 145px 7% 90px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    text-align: center;
+    padding:190px 5.6% 35px;
+    color:#fff;
+    font-family:Arial,Helvetica,sans-serif;
+    text-align:left;
 }
-
-.services-hero h1 {
-    max-width: 1250px;
-    margin: 0;
-    color: #ffffff;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: clamp(64px, 7.5vw, 118px);
-    font-weight: 800;
-    line-height: 0.88;
-    letter-spacing: -0.075em;
-}
-
-.services-hero h1 span {
-    color: #3478f6;
-    font-style: italic;
-}
-
-.services-hero p {
-    max-width: 720px;
-    margin: 48px auto 0;
-    color: #8fa4bd;
-    font-family: "Outfit", Arial, sans-serif;
-    font-size: 18px;
-    line-height: 1.6;
-}
-
-@media (max-width: 900px) {
-    .services-hero {
-        min-height: 600px;
-        padding: 130px 6% 80px;
-    }
-
-    .services-hero h1 {
-        font-size: clamp(56px, 8vw, 90px);
-    }
-}
-
-@media (max-width: 600px) {
-    .services-hero {
-        min-height: 520px;
-        padding: 120px 7% 65px;
-    }
-
-    .services-hero h1 {
-        font-size: clamp(46px, 13vw, 70px);
-        line-height: 0.92;
-    }
-
-    .services-hero p {
-        margin-top: 35px;
-        font-size: 16px;
-    }
+.services-hero-eyebrow { margin:0 0 32px; color:#c8c5cb; font-size:11px; line-height:1.6; letter-spacing:.12em; text-transform:uppercase; }
+.services-hero h1 { margin:0; font-size:clamp(58px,7.3vw,132px); font-weight:500; line-height:1.02; letter-spacing:-.065em; }
+.services-hero-accent { color:#c9a3ed; }
+.services-hero-intro { max-width:530px; margin:34px 0 55px; color:#c8c5cb; font-size:18px; line-height:1.7; letter-spacing:-.015em; }
+.services-hero-bottom { display:flex; justify-content:space-between; gap:24px; padding:22px 0; border-top:1px solid #ffffff26; color:#c8c5cb; font-size:11px; line-height:1.5; }
+@media(max-width:640px) {
+    .services-hero { padding-top:185px; padding-bottom:20px; }
+    .services-hero-eyebrow { margin-bottom:25px; font-size:10px; }
+    .services-hero h1 { font-size:clamp(48px,11vw,70px); }
+    .services-hero-intro { font-size:16px; margin:28px 0 38px; }
+    .services-hero-bottom { font-size:10px; }
+    .services-hero-bottom > span:last-child { display:none; }
 }

@@ -221,7 +221,7 @@ export default function Process() {
                                     <div className="process-visual-line" />
 
                                     <span className="process-visual-label">
-                                        OTM / {stage.label}
+                                        LYSTO / {stage.label}
                                     </span>
                                 </div>
                             </motion.article>

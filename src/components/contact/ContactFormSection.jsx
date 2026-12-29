@@ -1,103 +1,22 @@
 "use client";
 
-import {
-    Mail,
-    Phone,
-    MapPin,
-    User,
-    Building2,
-    MessageSquare,
-    Send,
-    MessageCircle,
-} from "lucide-react";
-import { motion } from "motion/react";
+import Image from "next/image";
+import { Mail, Phone, User, Building2, MessageSquare, Send, MessageCircle } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import ContactHero from "./ContactHero";
 import "../../styles/contact/ContactFormSection.css";
 
 export default function ContactFormSection() {
+    const reducedMotion = useReducedMotion();
     return (
-        <section className="contact-form-section">
+        <section className="contact-form-section" aria-label="Contact Lysto">
             <div className="contact-form-inner">
-                <motion.div
-                    className="contact-info"
-                    initial={{ opacity: 0, x: -35 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{
-                        once: true,
-                        amount: 0.2,
-                    }}
-                    transition={{
-                        duration: 0.7,
-                        ease: [0.22, 1, 0.36, 1],
-                    }}
-                >
-                    <h2>
-                        Let's <span>Connect</span>
-                    </h2>
-
-                    <p className="contact-info-description">
-                        Whether you have a project in mind or just want to
-                        chat about possibilities, we'd love to hear from you.
-                    </p>
-
-                    <div className="contact-details">
-                        <div className="contact-detail">
-                            <div className="contact-detail-icon">
-                                <Mail />
-                            </div>
-
-                            <div>
-                                <h3>Email</h3>
-                                <a href="mailto:info@onthemark.in">
-                                    info@onthemark.in
-                                </a>
-                            </div>
-                        </div>
-
-                        <div className="contact-detail">
-                            <div className="contact-detail-icon">
-                                <Phone />
-                            </div>
-
-                            <div>
-                                <h3>Phone</h3>
-                                <a href="tel:+918369877560">
-                                    +91 83698 77560
-                                </a>
-                            </div>
-                        </div>
-
-                        <div className="contact-detail">
-                            <div className="contact-detail-icon">
-                                <MapPin />
-                            </div>
-
-                            <div>
-                                <h3>Location</h3>
-                                <p>Mumbai, Maharashtra</p>
-                                <p>India</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p className="contact-response">
-                        We typically respond within 24 hours on business days.
-                    </p>
-
-                    <a
-                        href="https://wa.me/918369877560"
-                        className="contact-whatsapp"
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-                        <MessageCircle />
-                        <span>Quick Chat on WhatsApp</span>
-                    </a>
-                </motion.div>
-
+                <div className="contact-form-column">
+                    <ContactHero />
                 <motion.form
                     className="contact-form"
-                    initial={{ opacity: 0, x: 35 }}
-                    whileInView={{ opacity: 1, x: 0 }}
+                    initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{
                         once: true,
                         amount: 0.2,
@@ -176,7 +95,7 @@ export default function ContactFormSection() {
                         <textarea
                             id="message"
                             rows="5"
-                            placeholder="Tell us about your project or what you'd like to discuss..."
+                            placeholder="Tell us about your project or what you&apos;d like to discuss..."
                         />
                     </div>
 
@@ -188,6 +107,21 @@ export default function ContactFormSection() {
                         <span>Schedule Meeting</span>
                     </button>
                 </motion.form>
+                    <div className="contact-direct">
+                        <p>Prefer a conversation?</p>
+                        <a href="mailto:info@lysto.in">info@lysto.in</a>
+                        <a href="tel:+918369877560">+91 83698 77560</a>
+                        <a href="https://wa.me/918369877560" target="_blank" rel="noreferrer">WhatsApp <MessageCircle size={16} aria-hidden="true" /></a>
+                        <span>Mumbai, Maharashtra, India</span>
+                    </div>
+                </div>
+                <motion.aside className="contact-photo"
+                    initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }}
+                    transition={{ duration: reducedMotion ? 0 : 0.9, ease: [0.22, 1, 0.36, 1] }}>
+                    <Image src="/images/contact/studio-conversation.jpg" alt="A candid conversation in a warm, sunlit creative studio"
+                        fill sizes="(max-width: 850px) 89vw, 39vw" />
+                </motion.aside>
             </div>
         </section>
     );

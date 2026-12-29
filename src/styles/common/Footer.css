@@ -3,8 +3,8 @@
 
     width: 100%;
 
-    background: #000;
-    color: #aebed1;
+    background: transparent;
+    color: #d3cbd8;
 
     font-family: var(--font-body), "Outfit", sans-serif;
 
@@ -20,7 +20,7 @@
     width: 100%;
     height: 1px;
 
-    background: rgba(0, 214, 232, 0.20);
+    background: rgba(201, 163, 237, 0.20);
 }
 
 
@@ -86,7 +86,7 @@
 
     max-width: 315px;
 
-    color: #b5c4d5;
+    color: #d3cbd8;
 
     font-family: var(--font-body), "Outfit", sans-serif;
 
@@ -107,7 +107,7 @@
 
     margin-top: 34px;
 
-    color: #00d6e8;
+    color: #c9a3ed;
 
     font-family: var(--font-body), "Outfit", sans-serif;
 
@@ -124,7 +124,7 @@
 }
 
 .footer__cta:hover {
-    color: #39e5f3;
+    color: #c9a3ed;
     gap: 14px;
 }
 
@@ -176,7 +176,7 @@
 }
 
 .footer__links a {
-    color: #aebed1;
+    color: #d3cbd8;
 
     font-family: var(--font-body), "Outfit", sans-serif;
 
@@ -193,7 +193,7 @@
 }
 
 .footer__links a:hover {
-    color: #00d6e8;
+    color: #c9a3ed;
 
     transform: translateX(2px);
 }
@@ -217,7 +217,7 @@
 
     gap: 16px;
 
-    color: #aebed1;
+    color: #d3cbd8;
 
     font-family: var(--font-body), "Outfit", sans-serif;
 
@@ -236,7 +236,7 @@
 
     flex-shrink: 0;
 
-    color: #00d6e8;
+    color: #c9a3ed;
 }
 
 
@@ -255,7 +255,7 @@
 
 .footer__contact-stack a,
 .footer__contact-stack span {
-    color: #aebed1;
+    color: #d3cbd8;
 
     font-family: var(--font-body), "Outfit", sans-serif;
 
@@ -269,7 +269,7 @@
 
 
 .footer__contact-stack a:hover {
-    color: #00d6e8;
+    color: #c9a3ed;
 }
 
 
@@ -364,3 +364,73 @@
         font-size: 15px;
     }
 }
+.footer { background:transparent; }
+.footer__bottom {
+    width:min(1386px,calc(100% - 80px));
+    margin:0 auto;
+    padding:24px 0;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+    border-top:1px solid rgba(255,255,255,.15);
+    color:#d3cbd8;
+    font-size:13px;
+}
+.footer__bottom a:hover { color:#c9a3ed; }
+.footer__inner { grid-template-columns:1.3fr 1fr 1fr 1.1fr; gap:48px; }
+.footer__logo-link { width:140px; height:52px; overflow:hidden; margin-bottom:24px; display:flex; align-items:center; }
+.footer__logo { width:140px; height:auto; filter:hue-rotate(-47deg) saturate(1.15); mix-blend-mode:multiply; }
+@media(max-width:900px) { .footer__inner { grid-template-columns:1fr 1fr; } }
+@media(max-width:600px) { .footer__inner { grid-template-columns:1fr; } }
+
+/* Underlined footer links: the rule exits right and returns from the left. */
+.footer :is(.footer__links a,.footer__cta,.footer__contact-stack a,.footer__bottom a),
+.footer__contact-item[href^="mailto:"] > span {
+    position:relative;
+    width:fit-content;
+    max-width:100%;
+    overflow:hidden;
+    padding-bottom:4px;
+}
+.footer :is(.footer__links a,.footer__cta,.footer__contact-stack a,.footer__bottom a)::after,
+.footer__contact-item[href^="mailto:"] > span::after {
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:1px;
+    background:currentColor;
+    opacity:.45;
+    pointer-events:none;
+}
+.footer :is(.footer__links a,.footer__cta,.footer__contact-stack a,.footer__bottom a):is(:hover,:focus-visible)::after,
+.footer__contact-item[href^="mailto:"]:is(:hover,:focus-visible) > span::after {
+    animation:footer-line-loop 550ms cubic-bezier(.65,0,.35,1) both;
+}
+@keyframes footer-line-loop {
+    0% { transform:translateX(0); }
+    49% { transform:translateX(105%); }
+    49.01% { transform:translateX(-105%); }
+    100% { transform:translateX(0); }
+}
+@media(prefers-reduced-motion:reduce) {
+    .footer a::after,.footer__contact-item[href^="mailto:"] > span::after { animation:none !important; }
+}
+
+.footer .footer__cta::after,
+.footer .footer__contact-stack a::after,
+.footer .footer__contact-item[href^="mailto:"] > span::after {
+    content:none;
+}
+
+/* Separate the footer from the closing section. */
+.footer { border-top:1px solid rgba(201,163,237,.35); }
+.footer__top-line { display:none; }
+.home-light .footer { border-top-color:rgba(32,27,38,.2); }
+
+.footer__logo-link { overflow:visible; width:fit-content; height:auto; color:var(--home-ink,#fff); }
+.footer__wordmark { display:block; font-family:"ITC Eras Ultra","Eras Bold ITC",Arial,sans-serif; font-size:40px; font-weight:400; line-height:1.1; letter-spacing:-.055em; }
+
+.footer__wordmark { color:#1761e8; }

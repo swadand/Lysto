@@ -3,110 +3,64 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 import "../../styles/common/Navbar.css";
 
 const navItems = [
-    {
-        label: "HOME",
-        href: "/",
-    },
-    {
-        label: "SERVICES",
-        href: "/services",
-    },
-    {
-        label: "PORTFOLIO",
-        href: "/portfolio",
-    },
-    {
-        label: "CONTACT",
-        href: "/contact",
-    },
+    { label: "Home", href: "/" },
+    { label: "Services", href: "/services" },
+    { label: "Portfolio", href: "/portfolio" },
+    { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
-    const [hidden, setHidden] = useState(false);
     const pathname = usePathname();
+    const [hidden, setHidden] = useState(false);
 
     useEffect(() => {
-        let lastScrollY = window.scrollY;
+        let previousY = Math.max(0, window.scrollY);
 
-        const handleScroll = () => {
-            const currentScrollY = window.scrollY;
+        function handleScroll() {
+            const currentY = Math.max(0, window.scrollY);
+            if (currentY > 30 && Math.abs(currentY - previousY) < 5) return;
+            setHidden(currentY > 100 && currentY > previousY);
+            previousY = currentY;
+        }
 
-            // Always show at the very top
-            if (currentScrollY <= 20) {
-                setHidden(false);
-            }
-            // Scrolling down
-            else if (currentScrollY > lastScrollY) {
-                setHidden(true);
-            }
-            // Scrolling up
-            else if (currentScrollY < lastScrollY) {
-                setHidden(false);
-            }
-
-            lastScrollY = currentScrollY;
-        };
-
-        window.addEventListener("scroll", handleScroll, {
-            passive: true,
-        });
-
-        return () => {
-            window.removeEventListener("scroll", handleScroll);
-        };
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
     return (
-        <header
-            className={`navbar ${
-                hidden ? "navbar-hidden" : ""
-            }`}
-        >
-            {/* Logo */}
-            <div className="navbar-brand">
-                <Link href="/">
-                    <img
-                        src="/images/otm-logo1.png"
-                        alt="On The Mark"
-                    />
-                </Link>
-            </div>
+        <header className={`navbar${hidden ? " navbar-hidden" : ""}`} onFocusCapture={() => setHidden(false)}>
+            <Link href="/" className="navbar-brand" aria-label="Lysto home">
+                Lysto
+            </Link>
 
-            {/* Main navigation */}
-            <nav className="navbar-links">
+            <nav className="navbar-links" aria-label="Main navigation">
                 {navItems.map((item) => {
-                    const isActive =
-                        pathname === item.href ||
-                        (
-                            item.href !== "/" &&
-                            pathname.startsWith(`${item.href}/`)
-                        );
+                    const active = pathname === item.href ||
+                        (item.href !== "/" && pathname.startsWith(item.href + "/"));
 
                     return (
                         <Link
                             key={item.href}
                             href={item.href}
-                            className={`navbar-link ${
-                                isActive
-                                    ? "navbar-link-active"
-                                    : ""
-                            }`}
+                            className="navbar-link"
+                            aria-current={active ? "page" : undefined}
                         >
-                            <span>{item.label}</span>
+                            <span className="navbar-link-label">{item.label}</span>
                         </Link>
                     );
                 })}
             </nav>
 
-            {/* CTA */}
             <Link
                 href="/contact"
-                className="navbar-button"
+                className="navbar-contact"
             >
-                GET STARTED
+                <span>Get started</span>
+                <ArrowRight size={25} strokeWidth={1.7} aria-hidden="true" />
             </Link>
         </header>
     );

@@ -7,7 +7,7 @@
     padding: 100px 5% 30px;
     overflow: hidden;
     box-sizing: border-box;
-    background: #080808;
+    background: transparent;
     color: #ffffff;
 }
 
@@ -34,13 +34,13 @@
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.17em;
-    color: #8fa4bd;
+    color: #d3cbd8;
 }
 
 .process-eyebrow-line {
     width: 30px;
     height: 1px;
-    background: #3478f6;
+    background: #c9a3ed;
 }
 
 .process-heading-row {
@@ -58,11 +58,11 @@
     font-weight: 800;
     line-height: 0.9;
     letter-spacing: -0.07em;
-    color: #f5f5f5;
+    color: #ffffff;
 }
 
 .process-heading-row h2 span {
-    color: #3478f6;
+    color: #c9a3ed;
     font-style: italic;
     font-weight: 900;
 }
@@ -74,7 +74,7 @@
     font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
     line-height: 1.65;
-    color: #8fa4bd;
+    color: #d3cbd8;
 }
 
 /* Stages */
@@ -91,11 +91,11 @@
     gap: 60px;
     min-height: 480px;
     padding: 45px 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(201, 163, 237, 0.08);
 }
 
 .process-stage:last-child {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(201, 163, 237, 0.08);
 }
 
 /* Stage content */
@@ -121,10 +121,10 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    border: 1px solid rgba(52, 120, 246, 0.25);
+    border: 1px solid rgba(201, 163, 237, 0.25);
     border-radius: 16px;
-    background: rgba(52, 120, 246, 0.045);
-    color: #3478f6;
+    background: rgba(201, 163, 237, 0.045);
+    color: #c9a3ed;
 }
 
 .process-number {
@@ -132,7 +132,7 @@
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.12em;
-    color: #3478f6;
+    color: #c9a3ed;
 }
 
 .process-label {
@@ -140,7 +140,7 @@
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.16em;
-    color: #697a91;
+    color: #c3b7cc;
 }
 
 .process-stage h3 {
@@ -151,7 +151,7 @@
     font-weight: 800;
     line-height: 0.98;
     letter-spacing: -0.06em;
-    color: #f4f4f6;
+    color: #ffffff;
 }
 
 .process-stage p {
@@ -160,7 +160,7 @@
     font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
     line-height: 1.7;
-    color: #8fa4bd;
+    color: #d3cbd8;
 }
 
 /* Tags */
@@ -175,14 +175,14 @@
 
 .process-tags span {
     padding: 9px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(201, 163, 237, 0.1);
     border-radius: 5px;
     background: rgba(255, 255, 255, 0.018);
     font-family: "Courier New", monospace;
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 0.1em;
-    color: #65748d;
+    color: #c3b7cc;
 }
 
 /* Visual */
@@ -192,15 +192,15 @@
     min-height: 360px;
     align-self: center;
     overflow: hidden;
-    border: 1px solid rgba(52, 120, 246, 0.18);
+    border: 1px solid rgba(201, 163, 237, 0.18);
     border-radius: 24px;
     background:
         radial-gradient(
             circle at 50% 50%,
-            rgba(52, 120, 246, 0.055),
+            rgba(201, 163, 237, 0.055),
             transparent 48%
         ),
-        #0b0b12;
+        #463650;
 }
 
 .process-visual-grid {
@@ -208,12 +208,12 @@
     inset: 0;
     background-image:
         linear-gradient(
-            rgba(255, 255, 255, 0.025) 1px,
+            rgba(201, 163, 237, 0.025) 1px,
             transparent 1px
         ),
         linear-gradient(
             90deg,
-            rgba(255, 255, 255, 0.025) 1px,
+            rgba(201, 163, 237, 0.025) 1px,
             transparent 1px
         );
     background-size: 34px 34px;
@@ -234,7 +234,7 @@
     width: 230px;
     height: 230px;
     border-radius: 50%;
-    background: rgba(52, 120, 246, 0.08);
+    background: rgba(201, 163, 237, 0.08);
     filter: blur(65px);
     transform: translate(-50%, -50%);
     pointer-events: none;
@@ -249,7 +249,7 @@
     font-weight: 900;
     line-height: 1;
     letter-spacing: -0.1em;
-    color: rgba(52, 120, 246, 0.035);
+    color: rgba(201, 163, 237, 0.035);
     transform: translate(-50%, -50%);
     user-select: none;
 }
@@ -261,7 +261,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: rgba(52, 120, 246, 0.55);
+    color: rgba(201, 163, 237, 0.55);
     transform: translate(-50%, -50%);
 }
 
@@ -274,7 +274,7 @@
     background: linear-gradient(
         90deg,
         transparent,
-        rgba(52, 120, 246, 0.25),
+        rgba(201, 163, 237, 0.25),
         transparent
     );
 }
@@ -287,7 +287,7 @@
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 0.15em;
-    color: #53627a;
+    color: #c3b7cc;
 }
 
 /* Tablet */

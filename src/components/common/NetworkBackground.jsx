@@ -83,7 +83,7 @@ export default function NetworkBackground() {
                             nodes[j].y
                         );
 
-                        context.strokeStyle = `rgba(52, 120, 246, ${opacity})`;
+                        context.strokeStyle = `rgba(201, 163, 237, ${opacity})`;
                         context.lineWidth = 1;
                         context.stroke();
                     }
@@ -102,7 +102,7 @@ export default function NetworkBackground() {
                 );
 
                 context.fillStyle =
-                    "rgba(52, 120, 246, 0.32)";
+                    "rgba(201, 163, 237, 0.32)";
 
                 context.fill();
             });

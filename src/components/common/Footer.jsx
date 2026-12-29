@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import "../../styles/common/Footer.css";
 
@@ -6,7 +5,7 @@ const company = [
     { label: "Services", href: "/services" },
     { label: "Portfolio", href: "/portfolio" },
     { label: "Contact", href: "/contact" },
-    { label: "Privacy Policy", href: "/privacy-policy" }
+    { label: "Privacy Policy", href: "/privacy" }
 ];
 
 const services = [
@@ -82,13 +81,7 @@ export default function Footer() {
                         href="/"
                         className="footer__logo-link"
                     >
-                        <Image
-                            src="/images/otm-logo1.png"
-                            alt="Logo"
-                            width={70}
-                            height={56}
-                            className="footer__logo"
-                        />
+                        <span className="footer__wordmark">Lysto</span>
                     </Link>
 
                     <p className="footer__tagline">
@@ -172,13 +165,13 @@ export default function Footer() {
                     <div className="footer__contact-list">
 
                         <a
-                            href="mailto:info@onthemark.in"
+                            href="mailto:info@lysto.in"
                             className="footer__contact-item"
                         >
                             <MailIcon />
 
                             <span>
-                                info@onthemark.in
+                                info@lysto.in
                             </span>
                         </a>
 
@@ -188,12 +181,8 @@ export default function Footer() {
                             <PhoneIcon />
 
                             <div className="footer__contact-stack">
-                                <a href="8369877560">
+                                <a href="tel:+918369877560">
                                     +91 8369877560
-                                </a>
-
-                                <a href="">
-                                    
                                 </a>
                             </div>
 
@@ -217,6 +206,10 @@ export default function Footer() {
 
             </div>
 
+            <div className="footer__bottom">
+                <span>&copy; {new Date().getFullYear()} Lysto. All rights reserved.</span>
+                <Link href="/cookies">Cookie Policy</Link>
+            </div>
         </footer>
     );
 }
