@@ -184,4 +184,76 @@ export const works = [
         caseStudy:
             "https://web.archive.org/web/20260518133035/https://instalogistic.com/",
     },
+    {
+        "id": 11,
+        "title": "Quitmozz",
+        "category": "WEBSITE",
+        "type": "website",
+        "year": "2026",
+        "description": "A product-led website showcasing mosquito repellents, home fragrances and distributor opportunities.",
+        "image": "/images/quitmozz/qm1.png",
+        "images": [
+            "/images/quitmozz/qm1.png",
+            "/images/quitmozz/qm2.png",
+            "/images/quitmozz/qm3.png"
+        ],
+        "technologies": [
+            "Website"
+        ],
+        "caseStudy": "https://quitmozz.co.in/"
+    },
+    {
+        "id": 12,
+        "title": "BtwoB",
+        "category": "WEBSITE",
+        "type": "website",
+        "year": "2026",
+        "description": "A logistics website bringing delivery operations, warehouse solutions and business partnerships together.",
+        "image": "/images/btwob/b2b1.png",
+        "images": [
+            "/images/btwob/b2b1.png",
+            "/images/btwob/b2b2.png",
+            "/images/btwob/b2b3.png"
+        ],
+        "technologies": [
+            "Website"
+        ],
+        "caseStudy": "https://btwob.in/"
+    },
+    {
+        "id": 13,
+        "title": "Franchise Connect",
+        "category": "WEBSITE",
+        "type": "website",
+        "year": "2026",
+        "description": "A franchise discovery website connecting aspiring business owners with their next opportunity.",
+        "image": "/images/franchiseconnect/fc1.png",
+        "images": [
+            "/images/franchiseconnect/fc1.png",
+            "/images/franchiseconnect/fc2.png",
+            "/images/franchiseconnect/fc3.png"
+        ],
+        "technologies": [
+            "Website"
+        ],
+        "caseStudy": "https://franchiseconnect.in/"
+    },
+    {
+        "id": 14,
+        "title": "KeduSmart",
+        "category": "WEBSITE",
+        "type": "website",
+        "year": "2026",
+        "description": "A learning-hub website helping families explore courses in maths, creativity, language and more.",
+        "image": "/images/kedusmart/ks1.png",
+        "images": [
+            "/images/kedusmart/ks1.png",
+            "/images/kedusmart/ks2.png",
+            "/images/kedusmart/ks3.png"
+        ],
+        "technologies": [
+            "Website"
+        ],
+        "caseStudy": "https://kedusmart.com/"
+    },
 ];

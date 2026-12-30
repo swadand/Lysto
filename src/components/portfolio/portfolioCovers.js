@@ -38,5 +38,21 @@ export const portfolioCovers = {
     "9": {
         "image": "/images/portfolio-covers/logify-team.jpg",
         "alt": "A professional team gathered in a modern office"
+    },
+    "11": {
+        "image": "/images/portfolio-covers/quitmozz-fragrance.jpg",
+        "alt": "An incense stick with soft smoke against a dark background"
+    },
+    "12": {
+        "image": "/images/portfolio-covers/btwob-warehouse.jpg",
+        "alt": "A forklift operator working among warehouse storage racks"
+    },
+    "13": {
+        "image": "/images/portfolio-covers/franchise-connect-partnership.jpg",
+        "alt": "A professional handshake marking a new business partnership"
+    },
+    "14": {
+        "image": "/images/portfolio-covers/kedusmart-learning.jpg",
+        "alt": "Children learning together with a teacher in a classroom"
     }
 };

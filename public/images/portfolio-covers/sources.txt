@@ -19,3 +19,8 @@ logify-attendance: https://www.pexels.com/photo/28902769/
 insta-logistics: https://www.pexels.com/photo/24244230/
 Logify team cover: https://www.pexels.com/photo/office-team-having-a-meeting-in-the-room-7495291/
 M2M Bazaar cover: https://www.pexels.com/photo/a-close-up-shot-of-a-person-grocery-shopping-9070110/
+
+Quitmozz: https://www.pexels.com/photo/6719774/
+BtwoB: https://www.pexels.com/photo/13532504/
+Franchise Connect: https://www.pexels.com/photo/33175650/
+KeduSmart: https://www.pexels.com/photo/a-teacher-teaching-the-students-in-the-classroom-8923042/
